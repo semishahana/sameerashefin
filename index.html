@@ -6,20 +6,20 @@
   <title>Shefin &amp; Sameera — Wedding Reception</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --em-deep: #0b241d;
-      --em-rich: #133b30;
-      --ivory: #fdfaf4;
-      --ivory-soft: #f5efe3;
-      --env-light: #faf4e8;
-      --env-shade: #ede2cc;
-      --slate: #1c2e29;
-      --muted: #5a6b65;
+      --em-deep: #071c17;
+      --em-rich: #0f382d;
+      --ivory: #fdfbf7;
+      --ivory-warm: #f6efe2;
+      --env-cream: #fbf6ec;
+      --env-taupe: #e9dec7;
+      --ink: #172722;
+      --muted: #596b65;
       --gold: #c69d4c;
-      --gold-bright: #f2d99b;
-      --gold-dark: #876520;
+      --gold-bright: #f4dc9e;
+      --gold-dark: #85621c;
       --border-gold: rgba(198, 157, 76, 0.42);
     }
 
@@ -36,19 +36,19 @@
     body {
       background: var(--ivory);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--slate);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    /* LIGHT ENVELOPE INTRO OVERLAY */
+    /* ENVELOPE OVERLAY — NEW BARONIAL ARCH + RIBBON BAND MODEL */
     .envelope-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
       background:
-        radial-gradient(circle at 50% 18%, rgba(198, 157, 76, 0.14), transparent 58%),
-        linear-gradient(180deg, #fffdf9 0%, #f4ede0 100%);
+        radial-gradient(circle at 50% 18%, rgba(198, 157, 76, 0.16), transparent 60%),
+        linear-gradient(180deg, #fffdf9 0%, #f1e8d6 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -65,7 +65,7 @@
 
     .env-bismillah {
       font-family: 'Amiri', serif;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 700;
       color: var(--em-rich);
       direction: rtl;
@@ -73,8 +73,8 @@
     }
 
     .env-prompt {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-dark);
       font-weight: 600;
@@ -88,47 +88,38 @@
       50% { opacity: 1; transform: translateY(-3px); }
     }
 
-    /* NEW LIGHT CLASSIC ENVELOPE MODEL */
-    .light-envelope {
+    .arch-envelope {
       position: relative;
-      width: 346px;
+      width: 348px;
       max-width: 92vw;
-      height: 224px;
+      height: 230px;
       cursor: pointer;
       perspective: 1200px;
-      filter: drop-shadow(0 22px 38px rgba(28, 46, 41, 0.16));
+      filter: drop-shadow(0 24px 40px rgba(23, 39, 34, 0.16));
       transition: transform 0.3s ease;
     }
 
-    .light-envelope:hover {
+    .arch-envelope:hover {
       transform: translateY(-4px);
     }
 
-    .le-back {
+    .ae-back {
       position: absolute;
       inset: 0;
-      background: linear-gradient(160deg, #fffefb, var(--env-shade));
-      border: 1.5px solid rgba(198, 157, 76, 0.65);
-      border-radius: 12px;
+      background: linear-gradient(160deg, #fffefb, var(--env-taupe));
+      border: 1.5px solid rgba(198, 157, 76, 0.7);
+      border-radius: 14px;
     }
 
-    .le-inner-frame {
-      position: absolute;
-      inset: 8px;
-      border: 1px dashed rgba(198, 157, 76, 0.45);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-
-    .le-card-slide {
+    .ae-card {
       position: absolute;
       left: 16px;
       right: 16px;
       top: 16px;
       bottom: 12px;
       background: #ffffff;
-      border-radius: 8px;
-      border: 1px solid rgba(198, 157, 76, 0.7);
+      border-radius: 9px;
+      border: 1px solid rgba(198, 157, 76, 0.75);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -136,150 +127,149 @@
       padding: 12px;
       text-align: center;
       z-index: 2;
-      box-shadow: 0 -3px 12px rgba(28, 46, 41, 0.08);
+      box-shadow: 0 -3px 12px rgba(23, 39, 34, 0.08);
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .le-slide-ar {
+    .ae-card-ar {
       font-family: 'Amiri', serif;
       font-size: 1.05rem;
       color: var(--gold-dark);
     }
 
-    .le-slide-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.9rem;
+    .ae-card-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.2rem;
       color: var(--em-rich);
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    .le-slide-sub {
-      font-size: 0.64rem;
-      letter-spacing: 0.16em;
+    .ae-card-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 3px;
     }
 
-    /* Classic Center-V Envelope Pocket */
-    .le-pocket-wrap {
+    /* Straight Pocket + Horizontal Gold Silk Ribbon */
+    .ae-front-pocket {
       position: absolute;
-      inset: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 144px;
+      background: linear-gradient(180deg, #fcf7ec 0%, #ebe0c8 100%);
+      border-top: 1.5px solid rgba(198, 157, 76, 0.55);
+      border-radius: 0 0 14px 14px;
       z-index: 3;
       pointer-events: none;
-      border-radius: 12px;
-      overflow: hidden;
     }
 
-    .le-pocket-main {
+    .ae-ribbon-band {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #fcf7ec 0%, #efe4cd 100%);
-      clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%);
-      border-top: 1px solid rgba(198, 157, 76, 0.35);
+      left: 0;
+      right: 0;
+      top: 112px;
+      height: 18px;
+      background: linear-gradient(90deg, #b88f3e, #ebd092 50%, #b88f3e);
+      box-shadow: 0 2px 6px rgba(23, 39, 34, 0.18);
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
     }
 
-    .le-pocket-gold-line {
-      position: absolute;
-      inset: 0;
-      background: rgba(198, 157, 76, 0.42);
-      clip-path: polygon(0 27%, 50% 63%, 100% 27%, 100% 29%, 50% 65%, 0 29%);
-    }
-
-    /* Top Flap */
-    .le-top-flap {
+    /* Rounded Arch Flap */
+    .ae-arch-flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 118px;
-      background: linear-gradient(180deg, #fffdf8 0%, #f2e7d0 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      height: 126px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f1e5cb 100%);
+      border-bottom: 1.5px solid rgba(198, 157, 76, 0.65);
+      border-radius: 14px 14px 50% 50% / 14px 14px 72% 72%;
       transform-origin: top center;
       transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
       z-index: 4;
-      border-bottom: 1px solid rgba(198, 157, 76, 0.5);
     }
 
-    .le-seal {
+    /* Oval Monogram Crest Seal */
+    .ae-crest-seal {
       position: absolute;
       left: 50%;
-      top: 94px;
+      top: 121px;
       transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #fff6da, var(--gold-bright) 42%, var(--gold) 78%, #8a6418);
-      box-shadow: 0 7px 16px rgba(28, 46, 41, 0.28), inset 0 0 0 2px rgba(255, 253, 247, 0.85);
+      width: 78px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--em-rich);
+      box-shadow:
+        0 8px 18px rgba(23, 39, 34, 0.26),
+        0 0 0 2.5px var(--gold-bright),
+        0 0 0 4px var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 5;
-      color: var(--em-deep);
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 1.12rem;
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.1em;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .light-envelope.open .le-top-flap {
+    .arch-envelope.open .ae-arch-flap {
       transform: rotateX(180deg);
       z-index: 1;
     }
 
-    .light-envelope.open .le-seal {
+    .arch-envelope.open .ae-crest-seal,
+    .arch-envelope.open .ae-ribbon-band {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.45);
+      transform: translate(-50%, -50%) scale(0.5);
       pointer-events: none;
     }
 
-    .light-envelope.open .le-card-slide {
-      transform: translateY(-86px);
+    .arch-envelope.open .ae-card {
+      transform: translateY(-88px);
       z-index: 3;
     }
 
-    .le-btn-wrap {
+    .ae-btn-wrap {
       margin-top: 28px;
     }
 
-    .le-open-btn {
+    .ae-open-btn {
       background: var(--em-rich);
       color: var(--gold-bright);
       border: 1px solid var(--gold);
-      padding: 10px 28px;
+      padding: 11px 30px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(19, 59, 48, 0.2);
+      box-shadow: 0 8px 20px rgba(15, 56, 45, 0.22);
       transition: all 0.25s ease;
     }
 
-    .le-open-btn:hover {
+    .ae-open-btn:hover {
       background: var(--em-deep);
       transform: translateY(-2px);
     }
 
-    /* MAIN PAGE */
-    .top-bismillah-bar {
-      background: var(--em-deep);
-      color: var(--gold-bright);
-      text-align: center;
-      padding: 12px 16px 6px;
-      font-family: 'Amiri', serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      direction: rtl;
-    }
-
-    .hero-scratch-zone {
+    /* SLIDE 1: NAMES, DATE-ONLY SCRATCH & COUNTDOWN */
+    .slide-1 {
       background:
-        radial-gradient(circle at 50% 0%, rgba(242, 217, 155, 0.14), transparent 60%),
+        radial-gradient(circle at 50% 0%, rgba(244, 220, 158, 0.16), transparent 60%),
         linear-gradient(180deg, var(--em-deep) 0%, var(--em-rich) 100%);
       color: var(--ivory);
-      padding: 26px 18px 64px;
+      padding: 50px 18px 66px;
       text-align: center;
     }
 
@@ -289,42 +279,42 @@
     }
 
     .eyebrow {
-      font-size: 0.72rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold-bright);
       margin-bottom: 10px;
     }
 
-    .hero-couple-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 7vw, 3.8rem);
+    .couple-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(3.1rem, 9vw, 4.6rem);
       font-weight: 400;
-      line-height: 1.12;
+      line-height: 1.06;
       color: #ffffff;
       margin-bottom: 4px;
     }
 
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 4vw, 2.05rem);
+    .reception-label {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.15rem, 3.4vw, 1.55rem);
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold-bright);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .hero-sub {
+    .scratch-intro {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.12rem;
-      color: rgba(253, 250, 244, 0.84);
+      font-size: 1.2rem;
+      color: rgba(253, 251, 247, 0.86);
       margin-bottom: 22px;
     }
 
-    /* DATE-ONLY SCRATCH BOX */
     .date-scratch-box {
       position: relative;
       max-width: 460px;
@@ -332,9 +322,9 @@
       margin: 0 auto 12px;
       border-radius: 10px;
       overflow: hidden;
-      background: linear-gradient(180deg, #fffdf9, var(--ivory-soft));
-      color: var(--slate);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(242, 217, 155, 0.4);
+      background: linear-gradient(180deg, #fffdf9, var(--ivory-warm));
+      color: var(--ink);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(244, 220, 158, 0.45);
     }
 
     .date-reveal-content {
@@ -351,17 +341,18 @@
 
     .revealed-date-main {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.45rem, 4.2vw, 1.95rem);
+      font-size: clamp(1.48rem, 4.4vw, 1.98rem);
       font-weight: 700;
       color: var(--em-rich);
       line-height: 1.15;
     }
 
     .revealed-date-time {
-      font-size: 0.88rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--gold-dark);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.12em;
       margin-top: 4px;
     }
 
@@ -385,26 +376,27 @@
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(253, 250, 244, 0.68);
+      color: rgba(253, 251, 247, 0.7);
       margin-bottom: 10px;
     }
 
     .quick-reveal-btn {
       background: transparent;
-      border: 1px solid rgba(242, 217, 155, 0.45);
+      border: 1px solid rgba(244, 220, 158, 0.48);
       color: var(--gold-bright);
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 999px;
       cursor: pointer;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
       transition: background 0.2s ease;
     }
 
     .quick-reveal-btn:hover {
-      background: rgba(242, 217, 155, 0.14);
+      background: rgba(244, 220, 158, 0.14);
     }
 
     .countdown-grid {
@@ -417,24 +409,25 @@
 
     .cd-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 500;
+      font-size: clamp(2.1rem, 5vw, 2.85rem);
+      font-weight: 600;
       color: var(--gold-bright);
       line-height: 1.05;
     }
 
     .cd-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(253, 250, 244, 0.65);
+      color: rgba(253, 251, 247, 0.68);
       margin-top: 4px;
     }
 
-    /* LIGHT PREMIUM BLESSING CARD */
-    .blessing-section {
+    /* SLIDE 2: BISMILLAH & BLESSING CARD */
+    .slide-2 {
       background: var(--ivory);
-      padding: 64px 18px 44px;
+      padding: 66px 18px 62px;
     }
 
     .blessing-card {
@@ -442,28 +435,38 @@
       margin: 0 auto;
       background: linear-gradient(180deg, #fffefb 0%, var(--ivory) 100%);
       border: 1px solid var(--border-gold);
-      padding: 44px 28px 38px;
+      padding: 46px 30px 40px;
       text-align: center;
       position: relative;
-      box-shadow: 0 14px 36px rgba(7, 27, 22, 0.05);
+      box-shadow: 0 14px 36px rgba(7, 28, 23, 0.05);
     }
 
     .quote-mark {
       position: absolute;
-      top: -18px;
+      top: -20px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--ivory);
       padding: 0 14px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.6rem;
+      font-size: 2.8rem;
       line-height: 1;
       color: var(--gold);
     }
 
+    .bismillah-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--em-rich);
+      direction: rtl;
+      margin-bottom: 6px;
+    }
+
     .blessing-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-dark);
       margin-bottom: 18px;
@@ -473,40 +476,42 @@
     .blessing-text {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: clamp(1.3rem, 3.4vw, 1.82rem);
-      color: var(--slate);
-      line-height: 1.52;
+      font-size: clamp(1.34rem, 3.4vw, 1.86rem);
+      color: var(--ink);
+      line-height: 1.54;
       max-width: 640px;
       margin: 0 auto 20px;
     }
 
     .inshallah-text {
       font-family: 'Amiri', serif;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: var(--gold-dark);
       margin-bottom: 14px;
       direction: rtl;
     }
 
     .love-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold-dark);
       font-weight: 600;
     }
 
-    /* LIGHT PREMIUM VENUE & JOIN SECTION */
-    .join-section {
+    /* SLIDE 3: JOIN US & VENUE */
+    .slide-3 {
       background: #f3f7f5;
-      padding: 52px 18px 28px;
+      padding: 58px 18px 62px;
       text-align: center;
-      border-top: 1px solid rgba(28, 46, 41, 0.08);
+      border-top: 1px solid rgba(23, 39, 34, 0.08);
     }
 
     .join-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-dark);
       margin-bottom: 8px;
@@ -515,9 +520,9 @@
 
     .join-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 5vw, 3rem);
-      font-weight: 500;
-      color: var(--slate);
+      font-size: clamp(2.15rem, 5vw, 3.05rem);
+      font-weight: 600;
+      color: var(--ink);
       margin-bottom: 28px;
     }
 
@@ -527,13 +532,14 @@
       background: #fffefb;
       border: 1px solid var(--border-gold);
       border-radius: 6px;
-      padding: 36px 24px 40px;
-      box-shadow: 0 12px 30px rgba(7, 27, 22, 0.04);
+      padding: 40px 24px 44px;
+      box-shadow: 0 12px 30px rgba(7, 28, 23, 0.04);
     }
 
     .celeb-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-dark);
       margin-bottom: 10px;
@@ -542,21 +548,21 @@
 
     .venue-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
-      font-weight: 500;
-      color: var(--slate);
+      font-size: clamp(1.9rem, 4.6vw, 2.65rem);
+      font-weight: 600;
+      color: var(--ink);
       margin-bottom: 6px;
     }
 
     .venue-loc {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
     .venue-date {
-      font-size: 0.96rem;
-      color: var(--slate);
+      font-size: 0.98rem;
+      color: var(--ink);
       font-weight: 500;
       margin-top: 6px;
     }
@@ -565,7 +571,7 @@
       font-size: 0.92rem;
       color: var(--muted);
       margin-top: 4px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .open-loc-btn {
@@ -575,11 +581,12 @@
       background: var(--em-deep);
       color: var(--gold-bright);
       text-decoration: none;
-      font-size: 0.74rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      padding: 14px 28px;
+      padding: 14px 30px;
       border-radius: 2px;
       transition: background 0.25s ease, transform 0.2s ease;
     }
@@ -589,12 +596,11 @@
       transform: translateY(-2px);
     }
 
-    /* UNTIL WE CELEBRATE BANNER */
-    .celebrate-banner {
+    /* SLIDE 4: UNTIL WE CELEBRATE */
+    .slide-4 {
       background: linear-gradient(180deg, var(--em-rich) 0%, var(--em-deep) 100%);
       color: var(--ivory);
-      padding: 58px 20px 36px;
-      margin-top: 32px;
+      padding: 62px 20px 38px;
     }
 
     .banner-inner {
@@ -603,8 +609,9 @@
     }
 
     .banner-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--gold-bright);
       margin-bottom: 12px;
@@ -613,7 +620,7 @@
 
     .banner-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+      font-size: clamp(2.15rem, 5.2vw, 3.15rem);
       font-weight: 500;
       color: #ffffff;
       line-height: 1.15;
@@ -623,31 +630,31 @@
     .banner-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.15rem;
-      color: rgba(253, 250, 244, 0.85);
+      font-size: 1.2rem;
+      color: rgba(253, 251, 247, 0.85);
       margin-bottom: 22px;
     }
 
     .banner-love {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.08rem;
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.85rem;
       color: var(--gold-bright);
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
     .banner-footer {
-      border-top: 1px solid rgba(242, 217, 155, 0.18);
+      border-top: 1px solid rgba(244, 220, 158, 0.18);
       padding-top: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(253, 250, 244, 0.6);
+      color: rgba(253, 251, 247, 0.62);
     }
 
     @media (max-width: 520px) {
@@ -655,7 +662,7 @@
         height: 118px;
       }
       .blessing-card {
-        padding: 38px 18px 32px;
+        padding: 40px 18px 34px;
       }
       .banner-footer {
         justify-content: center;
@@ -665,42 +672,36 @@
   </style>
 </head>
 <body>
-  <!-- LIGHT ENVELOPE OPEN ANIMATION -->
+  <!-- ENVELOPE INTRO OVERLAY -->
   <div class="envelope-overlay" id="envelopeOverlay">
     <div class="env-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <div class="env-prompt">Tap the seal to open invitation</div>
+    <div class="env-prompt">Tap the crest to open invitation</div>
 
-    <div class="light-envelope" id="lightEnvelope" onclick="openLightEnvelope()" role="button" tabindex="0" aria-label="Open wedding invitation envelope">
-      <div class="le-back"></div>
-      <div class="le-inner-frame"></div>
-      <div class="le-card-slide">
-        <div class="le-slide-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <div class="le-slide-names">Shefin &amp; Sameera</div>
-        <div class="le-slide-sub">Wedding Reception • 26 Dec 2026</div>
+    <div class="arch-envelope" id="archEnvelope" onclick="openArchEnvelope()" role="button" tabindex="0" aria-label="Open wedding invitation envelope">
+      <div class="ae-back"></div>
+      <div class="ae-card">
+        <div class="ae-card-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="ae-card-names">Shefin &amp; Sameera</div>
+        <div class="ae-card-sub">Wedding Reception • 26 Dec 2026</div>
       </div>
-      <div class="le-pocket-wrap">
-        <div class="le-pocket-main"></div>
-        <div class="le-pocket-gold-line"></div>
-      </div>
-      <div class="le-top-flap"></div>
-      <div class="le-seal">S &amp; S</div>
+      <div class="ae-front-pocket"></div>
+      <div class="ae-ribbon-band"></div>
+      <div class="ae-arch-flap"></div>
+      <div class="ae-crest-seal">S &amp; S</div>
     </div>
 
-    <div class="le-btn-wrap">
-      <button class="le-open-btn" type="button" onclick="openLightEnvelope()">Open Envelope</button>
+    <div class="ae-btn-wrap">
+      <button class="ae-open-btn" type="button" onclick="openArchEnvelope()">Open Envelope</button>
     </div>
   </div>
 
-  <!-- TOP ARABIC BISMILLAH -->
-  <div class="top-bismillah-bar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-
-  <!-- HERO WITH DATE-ONLY SCRATCH & COUNTDOWN -->
-  <section class="hero-scratch-zone">
+  <!-- SLIDE 1: NAMES, DATE-ONLY SCRATCH & COUNTDOWN -->
+  <section class="slide-1">
     <div class="container">
       <div class="eyebrow">The Day We Say "I Do"</div>
-      <h1 class="hero-couple-names">Shefin &amp; Sameera</h1>
-      <div class="hero-title">Wedding Reception</div>
-      <p class="hero-sub">Scratch the gold foil to uncover the date</p>
+      <h1 class="couple-names">Shefin &amp; Sameera</h1>
+      <div class="reception-label">Wedding Reception</div>
+      <p class="scratch-intro">Scratch the gold foil to uncover the date</p>
 
       <div class="date-scratch-box" id="dateScratchBox">
         <div class="date-reveal-content">
@@ -734,10 +735,11 @@
     </div>
   </section>
 
-  <!-- LIGHT PREMIUM BLESSING CARD -->
-  <section class="blessing-section">
+  <!-- SLIDE 2: BISMILLAH & BLESSING CARD -->
+  <section class="slide-2">
     <div class="blessing-card">
       <div class="quote-mark">“</div>
+      <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div class="blessing-eyebrow">A Heartfelt Invitation</div>
       <p class="blessing-text">
         With the blessings of our families and the grace of Allah, two hearts begin a beautiful new chapter. It would mean the world to share this cherished day with you. Please join us, and keep us in your prayers.
@@ -747,8 +749,8 @@
     </div>
   </section>
 
-  <!-- LIGHT PREMIUM JOIN US & CELEBRATION DETAILS -->
-  <section class="join-section">
+  <!-- SLIDE 3: JOIN US & VENUE -->
+  <section class="slide-3">
     <div class="join-eyebrow">We Saved You A Seat</div>
     <h2 class="join-title">Join us here</h2>
 
@@ -763,25 +765,26 @@
         Open Location ↗
       </a>
     </div>
-
-    <div class="celebrate-banner">
-      <div class="banner-inner">
-        <div class="banner-eyebrow">Sharing Happiness: Friends and Relatives</div>
-        <h2 class="banner-title">Until we celebrate</h2>
-        <p class="banner-sub">Your presence and blessings will make our celebration even more special.</p>
-        <div class="banner-love">With love, Shefin &amp; Sameera</div>
-
-        <div class="banner-footer">
-          <span>Made with love</span>
-          <span>26 December 2026</span>
-        </div>
-      </div>
-    </div>
   </section>
 
+  <!-- SLIDE 4: UNTIL WE CELEBRATE -->
+  <footer class="slide-4">
+    <div class="banner-inner">
+      <div class="banner-eyebrow">Sharing Happiness: Friends and Relatives</div>
+      <h2 class="banner-title">Until we celebrate</h2>
+      <p class="banner-sub">Your presence and blessings will make our celebration even more special.</p>
+      <div class="banner-love">With love, Shefin &amp; Sameera</div>
+
+      <div class="banner-footer">
+        <span>Made with love</span>
+        <span>26 December 2026</span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    function openLightEnvelope() {
-      const env = document.getElementById('lightEnvelope');
+    function openArchEnvelope() {
+      const env = document.getElementById('archEnvelope');
       const overlay = document.getElementById('envelopeOverlay');
       if (env.classList.contains('open')) return;
       env.classList.add('open');
@@ -817,7 +820,7 @@
         ctx.fillRect(0, 0, rect.width, rect.height);
 
         ctx.fillStyle = '#0d2e25';
-        ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
+        ctx.font = '600 12px "Cinzel", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('✦   SCRATCH TO REVEAL DATE   ✦', rect.width / 2, rect.height / 2);
