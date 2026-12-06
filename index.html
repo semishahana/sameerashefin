@@ -3,204 +3,673 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | Shefin Hassan &amp; Sameera</title>
+  <title>Shefin &amp; Sameera — Wedding Reception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-    body {
+    :root {
+      --navy-deep: #0b1322;
+      --navy-rich: #132238;
+      --ivory: #fcfaf5;
+      --ivory-soft: #f5efe3;
+      --slate-blue: #23354d;
+      --slate-muted: #57687d;
+      --gold: #c69f53;
+      --gold-bright: #ebd094;
+      --gold-dark: #8b6826;
+      --border-light: rgba(198, 159, 83, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #2b0f0f;
-      color: #2c2116;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-rich) 34%, var(--ivory) 34%, var(--ivory) 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--slate-blue);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* TOP BISMILLAH BAR */
+    .top-bismillah {
+      background: var(--navy-deep);
+      color: var(--gold-bright);
+      text-align: center;
+      padding: 12px 16px 6px;
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      direction: rtl;
+      letter-spacing: 0.02em;
+    }
+
+    /* SECTION 1: SCRATCH TO REVEAL & COUNTDOWN (DARK NAVY) */
+    .scratch-hero {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(198, 159, 83, 0.14), transparent 60%),
+        linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-rich) 100%);
+      color: var(--ivory);
+      padding: 28px 18px 64px;
       text-align: center;
     }
-    .outer-frame {
-      max-width: 450px;
-      width: 100%;
-      background: #4a1414;
-      border: 4px solid #c9a24d;
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
-    .inner-card {
-      background: #fbf7ec;
-      border: 2px solid #b8903c;
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(252, 250, 245, 0.84);
+      margin-bottom: 26px;
+    }
+
+    /* SCRATCH CARD BOX */
+    .scratch-box-wrap {
+      position: relative;
+      max-width: 560px;
+      height: 220px;
+      margin: 0 auto 14px;
       border-radius: 10px;
-      padding: 26px 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(235, 208, 148, 0.35);
+      background: linear-gradient(180deg, #fffdf9, var(--ivory-soft));
+      color: var(--slate-blue);
     }
-    .top-line {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #2f2419;
-      line-height: 1.45;
-      margin-bottom: 4px;
-    }
-    .sub-addr {
-      font-size: 12px;
-      color: #4a3c2c;
-      line-height: 1.4;
-      margin-bottom: 4px;
-    }
-    .mob {
-      font-size: 12px;
-      font-weight: 600;
-      color: #4a1414;
-      margin-bottom: 14px;
-    }
-    .invite-msg {
-      font-size: 13px;
-      color: #3b2f23;
-      line-height: 1.5;
-      margin: 0 0 16px;
-    }
-    .name-script {
-      font-family: "Snell Roundhand", "Apple Chancery", Georgia, serif;
-      font-style: italic;
-      font-size: 32px;
-      font-weight: 700;
-      color: #4a1414;
-      line-height: 1.2;
-      margin: 4px 0;
-    }
-    .grand-info {
-      font-size: 11px;
-      color: #4a3c2c;
-      line-height: 1.4;
-      margin: 4px 0 12px;
-    }
-    .with-text {
-      font-size: 12.5px;
-      font-style: italic;
-      color: #4a3c2c;
-      margin: 6px 0;
-    }
-    .bride-info {
-      font-size: 11.5px;
-      color: #3b2f23;
-      line-height: 1.45;
-      margin-top: 4px;
-      margin-bottom: 18px;
-    }
-    .date-box {
-      border-top: 1px solid #c9a24d;
-      border-bottom: 1px solid #c9a24d;
-      padding: 10px 6px;
-      margin: 14px 0 16px;
-    }
-    .month-label {
-      font-size: 11px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      color: #4a1414;
-      margin-bottom: 4px;
-    }
-    .date-row {
+
+    .scratch-underlay {
+      position: absolute;
+      inset: 0;
+      padding: 20px 18px;
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    .under-arabic {
+      font-family: 'Amiri', serif;
+      font-size: 1.2rem;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
+    }
+
+    .under-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      color: var(--slate-blue);
+      line-height: 1.1;
+    }
+
+    .under-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    .under-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--slate-blue);
+      margin-top: 4px;
+    }
+
+    canvas#scratchCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.55s ease;
+    }
+
+    canvas#scratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-hint {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(252, 250, 245, 0.68);
+      margin-bottom: 12px;
+    }
+
+    .reveal-quick-btn {
+      background: transparent;
+      border: 1px solid rgba(235, 208, 148, 0.45);
+      color: var(--gold-bright);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-bottom: 34px;
+      transition: all 0.2s ease;
+    }
+
+    .reveal-quick-btn:hover {
+      background: rgba(235, 208, 148, 0.14);
+    }
+
+    /* COUNTDOWN */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      gap: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 500;
+      color: var(--gold-bright);
+      line-height: 1.05;
+    }
+
+    .cd-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(252, 250, 245, 0.65);
+      margin-top: 4px;
+    }
+
+    /* SECTION 2: LIGHT PREMIUM BLESSING CARD */
+    .blessing-section {
+      background: var(--ivory);
+      padding: 64px 18px 44px;
+    }
+
+    .blessing-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #fffefb 0%, var(--ivory) 100%);
+      border: 1px solid var(--border-light);
+      padding: 44px 28px 38px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 14px 36px rgba(19, 34, 56, 0.05);
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ivory);
+      padding: 0 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .blessing-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .blessing-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3.4vw, 1.82rem);
+      color: var(--slate-blue);
+      line-height: 1.52;
+      max-width: 640px;
+      margin: 0 auto 22px;
+    }
+
+    .inshallah-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      direction: rtl;
+    }
+
+    .with-love-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* SECTION 3: JOIN US HERE & CELEBRATION DETAILS (LIGHT PREMIUM) */
+    .join-section {
+      background: #f4f6f9;
+      padding: 52px 18px 28px;
+      text-align: center;
+      border-top: 1px solid rgba(35, 53, 77, 0.07);
+    }
+
+    .join-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .join-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 500;
+      color: var(--slate-blue);
+      margin-bottom: 28px;
+    }
+
+    .venue-panel {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fffefb;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 36px 24px 40px;
+      box-shadow: 0 12px 30px rgba(19, 34, 56, 0.04);
+    }
+
+    .celebration-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .venue-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 500;
+      color: var(--slate-blue);
+      margin-bottom: 8px;
+    }
+
+    .venue-place {
+      font-size: 0.88rem;
+      color: var(--slate-muted);
+      margin-bottom: 6px;
+    }
+
+    .date-line {
+      font-size: 0.96rem;
+      color: var(--slate-blue);
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .time-line {
+      font-size: 0.92rem;
+      color: var(--slate-muted);
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .open-loc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy-deep);
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .open-loc-btn:hover {
+      background: var(--slate-blue);
+      transform: translateY(-2px);
+    }
+
+    /* SECTION 4: UNTIL WE CELEBRATE BANNER (DARK NAVY) */
+    .celebrate-banner {
+      background: linear-gradient(180deg, var(--navy-rich) 0%, var(--navy-deep) 100%);
+      color: var(--ivory);
+      padding: 58px 20px 36px;
+      margin-top: 32px;
+    }
+
+    .banner-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .banner-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .banner-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(252, 250, 245, 0.85);
+      margin-bottom: 22px;
+    }
+
+    .banner-love {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--gold-bright);
+      margin-bottom: 34px;
+    }
+
+    .banner-footer {
+      border-top: 1px solid rgba(235, 208, 148, 0.16);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(252, 250, 245, 0.58);
     }
-    .day-year {
-      font-size: 12px;
-      font-weight: 700;
-      color: #2f2419;
-      letter-spacing: 0.8px;
-    }
-    .big-num {
-      font-size: 30px;
-      font-weight: 800;
-      color: #4a1414;
-      line-height: 1;
-      padding: 0 6px;
-    }
-    .time-txt {
-      font-size: 13px;
-      font-weight: 700;
-      color: #2f2419;
-    }
-    .venue-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #4a1414;
-      letter-spacing: 0.6px;
-      margin-top: 8px;
-    }
-    .venue-sub {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #3b2f23;
-      margin-top: 2px;
-      margin-bottom: 14px;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 10px 20px;
-      background: #4a1414;
-      color: #f9eed2;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 13px;
-      border-radius: 999px;
-    }
-    .footer-note {
-      margin-top: 18px;
-      font-size: 12px;
-      font-style: italic;
-      color: #4a3c2c;
+
+    @media (max-width: 520px) {
+      .scratch-box-wrap {
+        height: 205px;
+      }
+      .blessing-card {
+        padding: 38px 18px 32px;
+      }
+      .banner-footer {
+        justify-content: center;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="outer-frame">
-    <div class="inner-card">
-      <div class="top-line">Mr. Abdul Gafoor C &amp; Mrs. Rasheedha C</div>
-      <div class="sub-addr">Cholakkal (H), Kambittavalppu, Thiruvannur P.O.</div>
-      <div class="mob">Mob: 8943990206, 9400201833</div>
+  <div class="top-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
-      <p class="invite-msg">
-        cordially invite your esteemed presence with family on the auspicious occasion of the wedding ceremony of our son
-      </p>
+  <!-- SCRATCH CARD & COUNTDOWN -->
+  <section class="scratch-hero">
+    <div class="container">
+      <div class="eyebrow">The Day We Say "I Do"</div>
+      <h1 class="hero-heading">A little something<br />to uncover</h1>
+      <p class="hero-sub">Gently scratch the card to reveal our special day</p>
 
-      <div class="name-script">Shefin Hassan</div>
-      <div class="grand-info">
-        (Grand S/o late Alavi C &amp; late Kadheeshabi P,<br />
-        late Hassan Koya C &amp; Kuttibi C)
-      </div>
-
-      <div class="with-text">with</div>
-
-      <div class="name-script">Sameera</div>
-      <div class="bride-info">
-        D/o Mr. M C Badar &amp; Mrs. M P Sereena<br />
-        Dharussalam, Payyanathupadam, Meenchanda
-      </div>
-
-      <div class="date-box">
-        <div class="month-label">DECEMBER</div>
-        <div class="date-row">
-          <span class="day-year">SATURDAY</span>
-          <span class="big-num">26</span>
-          <span class="time-txt">12 noon - 3 pm</span>
+      <div class="scratch-box-wrap" id="scratchWrap">
+        <div class="scratch-underlay">
+          <div class="under-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="under-names">Shefin &amp; Sameera</div>
+          <div class="under-tag">Wedding Reception</div>
+          <div class="under-date">Saturday, 26 December 2026 • 12:00 PM – 3:00 PM</div>
         </div>
-        <div class="day-year" style="margin-top: 4px;">2026</div>
+        <canvas id="scratchCanvas"></canvas>
       </div>
 
-      <div class="venue-title">ALANKAR AUDITORIUM</div>
-      <div class="venue-sub">Vattakkinar, Calicut</div>
+      <div class="scratch-hint" id="scratchHint">Use your finger or cursor to reveal</div>
+      <button class="reveal-quick-btn" id="revealBtn" type="button" onclick="revealAllScratch()">Tap to Reveal</button>
 
-      <a class="btn" href="https://share.google/T7dVaMQyJbkEUkiyF" target="_blank" rel="noopener">
-        Open Location Map
-      </a>
-
-      <div class="footer-note">Sharing Happiness - Relatives and Friends</div>
+      <div class="countdown-grid" aria-label="Countdown to wedding reception">
+        <div>
+          <div class="cd-num" id="cdDays">00</div>
+          <div class="cd-label">Days</div>
+        </div>
+        <div>
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div>
+          <div class="cd-num" id="cdMins">00</div>
+          <div class="cd-label">Minutes</div>
+        </div>
+        <div>
+          <div class="cd-num" id="cdSecs">00</div>
+          <div class="cd-label">Seconds</div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- BLESSING CARD -->
+  <section class="blessing-section">
+    <div class="blessing-card">
+      <div class="quote-mark">“</div>
+      <div class="blessing-eyebrow">A Heartfelt Invitation</div>
+      <p class="blessing-quote">
+        With the blessings of our families and the grace of Allah, two hearts begin a beautiful new chapter. It would mean the world to share this cherished day with you. Please join us, and keep us in your prayers.
+      </p>
+      <div class="inshallah-ar">إِنْ شَاءَ ٱللَّٰهُ</div>
+      <div class="with-love-tag">With Love, Shefin &amp; Sameera</div>
+    </div>
+  </section>
+
+  <!-- JOIN US & VENUE DETAILS -->
+  <section class="join-section">
+    <div class="join-eyebrow">We Saved You A Seat</div>
+    <h2 class="join-title">Join us here</h2>
+
+    <div class="venue-panel">
+      <div class="celebration-label">The Celebration</div>
+      <h3 class="venue-heading">Alankar Auditorium</h3>
+      <div class="venue-place">Vattakkinar, Calicut</div>
+      <div class="date-line">Saturday, 26 December 2026</div>
+      <div class="time-line">12:00 in the afternoon (12:00 PM – 3:00 PM)</div>
+
+      <a class="open-loc-btn" href="https://share.google/T7dVaMQyJbkEUkiyF" target="_blank" rel="noopener noreferrer">
+        Open Location ↗
+      </a>
+    </div>
+
+    <!-- UNTIL WE CELEBRATE BANNER -->
+    <div class="celebrate-banner">
+      <div class="banner-inner">
+        <div class="banner-eyebrow">Sharing Happiness: Friends and Relatives</div>
+        <h2 class="banner-title">Until we celebrate</h2>
+        <p class="banner-sub">Your presence and blessings will make our celebration even more special.</p>
+        <div class="banner-love">With love, Shefin &amp; Sameera</div>
+
+        <div class="banner-footer">
+          <span>Made with love</span>
+          <span>26 December 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 1. SCRATCH CANVAS LOGIC
+    (function initScratch() {
+      const wrap = document.getElementById('scratchWrap');
+      const canvas = document.getElementById('scratchCanvas');
+      const ctx = canvas.getContext('2d');
+      const hint = document.getElementById('scratchHint');
+      const btn = document.getElementById('revealBtn');
+
+      let isDrawing = false;
+      let isRevealed = false;
+
+      function setupCanvas() {
+        const rect = wrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Gold foil gradient
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#e3c47d');
+        grad.addColorStop(0.5, '#cfa552');
+        grad.addColorStop(1, '#dfc078');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        // Subtle gold label on foil
+        ctx.fillStyle = '#3b2b10';
+        ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✦   SCRATCH TO REVEAL   ✦', rect.width / 2, rect.height / 2);
+
+        ctx.globalCompositeOperation = 'destination-out';
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function scratchAt(e) {
+        if (!isDrawing || isRevealed) return;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        checkProgress();
+      }
+
+      function checkProgress() {
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentCount = 0;
+        const step = 16;
+        let totalSampled = 0;
+
+        for (let i = 3; i < pixels.length; i += 4 * step) {
+          totalSampled++;
+          if (pixels[i] < 128) transparentCount++;
+        }
+
+        if (transparentCount / totalSampled > 0.42) {
+          window.revealAllScratch();
+        }
+      }
+
+      window.revealAllScratch = function () {
+        if (isRevealed) return;
+        isRevealed = true;
+        canvas.classList.add('cleared');
+        hint.textContent = 'Revealed with love';
+        btn.style.display = 'none';
+      };
+
+      canvas.addEventListener('mousedown', (e) => {
+        isDrawing = true;
+        scratchAt(e);
+      });
+      window.addEventListener('mouseup', () => {
+        isDrawing = false;
+      });
+      canvas.addEventListener('mousemove', scratchAt);
+
+      canvas.addEventListener('touchstart', (e) => {
+        isDrawing = true;
+        scratchAt(e);
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        isDrawing = false;
+      });
+      canvas.addEventListener('touchmove', (e) => {
+        if (isDrawing) {
+          e.preventDefault();
+          scratchAt(e);
+        }
+      }, { passive: false });
+
+      setupCanvas();
+      window.addEventListener('resize', () => {
+        if (!isRevealed) setupCanvas();
+      });
+    })();
+
+    // 2. COUNTDOWN TO DEC 26, 2026 AT 12:00 PM IST
+    (function initCountdown() {
+      const targetTime = new Date('2026-12-26T12:00:00+05:30').getTime();
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTime - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+  </script>
 </body>
 </html>
