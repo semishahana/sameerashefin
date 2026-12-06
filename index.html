@@ -9,17 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --em-deep: #071b16;
-      --em-rich: #0e3329;
-      --em-mid: #16473a;
+      --em-deep: #0b241d;
+      --em-rich: #133b30;
       --ivory: #fdfaf4;
       --ivory-soft: #f5efe3;
+      --env-light: #faf4e8;
+      --env-shade: #ede2cc;
       --slate: #1c2e29;
-      --muted: #556862;
-      --gold: #c8a252;
+      --muted: #5a6b65;
+      --gold: #c69d4c;
       --gold-bright: #f2d99b;
       --gold-dark: #876520;
-      --border-gold: rgba(200, 162, 82, 0.38);
+      --border-gold: rgba(198, 157, 76, 0.42);
     }
 
     * {
@@ -40,14 +41,14 @@
       overflow-x: hidden;
     }
 
-    /* ENVELOPE INTRO OVERLAY */
+    /* LIGHT ENVELOPE INTRO OVERLAY */
     .envelope-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
       background:
-        radial-gradient(circle at 50% 15%, rgba(242, 217, 155, 0.16), transparent 58%),
-        linear-gradient(180deg, var(--em-rich) 0%, var(--em-deep) 90%);
+        radial-gradient(circle at 50% 18%, rgba(198, 157, 76, 0.14), transparent 58%),
+        linear-gradient(180deg, #fffdf9 0%, #f4ede0 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -64,20 +65,20 @@
 
     .env-bismillah {
       font-family: 'Amiri', serif;
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--em-rich);
       direction: rtl;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      margin-bottom: 4px;
     }
 
     .env-prompt {
       font-size: 0.72rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(253, 250, 244, 0.82);
-      margin-bottom: 26px;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 28px;
       text-align: center;
       animation: floatHint 2.3s infinite ease-in-out;
     }
@@ -87,38 +88,47 @@
       50% { opacity: 1; transform: translateY(-3px); }
     }
 
-    .envelope-3d {
+    /* NEW LIGHT CLASSIC ENVELOPE MODEL */
+    .light-envelope {
       position: relative;
-      width: 344px;
+      width: 346px;
       max-width: 92vw;
       height: 224px;
       cursor: pointer;
       perspective: 1200px;
-      filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 22px 38px rgba(28, 46, 41, 0.16));
       transition: transform 0.3s ease;
     }
 
-    .envelope-3d:hover {
+    .light-envelope:hover {
       transform: translateY(-4px);
     }
 
-    .env-back {
+    .le-back {
       position: absolute;
       inset: 0;
-      background: linear-gradient(160deg, #1b5243, #071914);
-      border: 1.5px solid rgba(242, 217, 155, 0.55);
-      border-radius: 14px;
+      background: linear-gradient(160deg, #fffefb, var(--env-shade));
+      border: 1.5px solid rgba(198, 157, 76, 0.65);
+      border-radius: 12px;
     }
 
-    .env-inner-card {
+    .le-inner-frame {
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(198, 157, 76, 0.45);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .le-card-slide {
       position: absolute;
       left: 16px;
       right: 16px;
       top: 16px;
       bottom: 12px;
-      background: linear-gradient(180deg, #fffdf9, var(--ivory));
-      border-radius: 9px;
-      border: 1px solid rgba(200, 162, 82, 0.7);
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 157, 76, 0.7);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -126,23 +136,24 @@
       padding: 12px;
       text-align: center;
       z-index: 2;
+      box-shadow: 0 -3px 12px rgba(28, 46, 41, 0.08);
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .env-inner-ar {
+    .le-slide-ar {
       font-family: 'Amiri', serif;
       font-size: 1.05rem;
       color: var(--gold-dark);
     }
 
-    .env-inner-names {
+    .le-slide-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       color: var(--em-rich);
       line-height: 1.15;
     }
 
-    .env-inner-sub {
+    .le-slide-sub {
       font-size: 0.64rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -150,112 +161,105 @@
       margin-top: 3px;
     }
 
-    .env-pockets {
+    /* Classic Center-V Envelope Pocket */
+    .le-pocket-wrap {
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
     }
 
-    .env-left {
+    .le-pocket-main {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #1e5b4b, #0c2c23);
-      clip-path: polygon(0 0, 52% 55%, 0 100%);
+      background: linear-gradient(180deg, #fcf7ec 0%, #efe4cd 100%);
+      clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(198, 157, 76, 0.35);
     }
 
-    .env-right {
+    .le-pocket-gold-line {
       position: absolute;
       inset: 0;
-      background: linear-gradient(225deg, #194d3f, #09231c);
-      clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+      background: rgba(198, 157, 76, 0.42);
+      clip-path: polygon(0 27%, 50% 63%, 100% 27%, 100% 29%, 50% 65%, 0 29%);
     }
 
-    .env-bottom {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg, #061611, #143f34);
-      clip-path: polygon(0 100%, 50% 43%, 100% 100%);
-      border-top: 1px solid rgba(242, 217, 155, 0.42);
-    }
-
-    .env-top-flap {
+    /* Top Flap */
+    .le-top-flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 122px;
-      background: linear-gradient(180deg, #216351, #0d2f26);
+      height: 118px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f2e7d0 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
       z-index: 4;
-      border-bottom: 1px solid rgba(242, 217, 155, 0.5);
+      border-bottom: 1px solid rgba(198, 157, 76, 0.5);
     }
 
-    .env-seal {
+    .le-seal {
       position: absolute;
       left: 50%;
-      top: 96px;
+      top: 94px;
       transform: translate(-50%, -50%);
       width: 62px;
       height: 62px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #fff3d1, var(--gold-bright) 40%, var(--gold) 75%, #825f16);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 252, 240, 0.78);
+      background: radial-gradient(circle at 30% 28%, #fff6da, var(--gold-bright) 42%, var(--gold) 78%, #8a6418);
+      box-shadow: 0 7px 16px rgba(28, 46, 41, 0.28), inset 0 0 0 2px rgba(255, 253, 247, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 5;
-      color: #09221b;
+      color: var(--em-deep);
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
       font-size: 1.12rem;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .envelope-3d.open .env-top-flap {
+    .light-envelope.open .le-top-flap {
       transform: rotateX(180deg);
       z-index: 1;
     }
 
-    .envelope-3d.open .env-seal {
+    .light-envelope.open .le-seal {
       opacity: 0;
       transform: translate(-50%, -50%) scale(0.45);
       pointer-events: none;
     }
 
-    .envelope-3d.open .env-inner-card {
+    .light-envelope.open .le-card-slide {
       transform: translateY(-86px);
       z-index: 3;
     }
 
-    .env-actions {
+    .le-btn-wrap {
       margin-top: 28px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
     }
 
-    .env-open-btn {
-      background: rgba(242, 217, 155, 0.16);
+    .le-open-btn {
+      background: var(--em-rich);
       color: var(--gold-bright);
-      border: 1px solid rgba(242, 217, 155, 0.72);
-      padding: 10px 26px;
+      border: 1px solid var(--gold);
+      padding: 10px 28px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(19, 59, 48, 0.2);
       transition: all 0.25s ease;
     }
 
-    .env-open-btn:hover {
-      background: rgba(242, 217, 155, 0.28);
+    .le-open-btn:hover {
+      background: var(--em-deep);
+      transform: translateY(-2px);
     }
 
     /* MAIN PAGE */
@@ -661,29 +665,29 @@
   </style>
 </head>
 <body>
-  <!-- ENVELOPE OPEN ANIMATION -->
+  <!-- LIGHT ENVELOPE OPEN ANIMATION -->
   <div class="envelope-overlay" id="envelopeOverlay">
     <div class="env-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <div class="env-prompt">Tap the seal to open invitation</div>
 
-    <div class="envelope-3d" id="envelope3d" onclick="openEnvelopeOverlay()" role="button" tabindex="0" aria-label="Open wedding invitation envelope">
-      <div class="env-back"></div>
-      <div class="env-inner-card">
-        <div class="env-inner-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <div class="env-inner-names">Shefin &amp; Sameera</div>
-        <div class="env-inner-sub">Wedding Reception • 26 Dec 2026</div>
+    <div class="light-envelope" id="lightEnvelope" onclick="openLightEnvelope()" role="button" tabindex="0" aria-label="Open wedding invitation envelope">
+      <div class="le-back"></div>
+      <div class="le-inner-frame"></div>
+      <div class="le-card-slide">
+        <div class="le-slide-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="le-slide-names">Shefin &amp; Sameera</div>
+        <div class="le-slide-sub">Wedding Reception • 26 Dec 2026</div>
       </div>
-      <div class="env-pockets">
-        <div class="env-left"></div>
-        <div class="env-right"></div>
-        <div class="env-bottom"></div>
+      <div class="le-pocket-wrap">
+        <div class="le-pocket-main"></div>
+        <div class="le-pocket-gold-line"></div>
       </div>
-      <div class="env-top-flap"></div>
-      <div class="env-seal">S &amp; S</div>
+      <div class="le-top-flap"></div>
+      <div class="le-seal">S &amp; S</div>
     </div>
 
-    <div class="env-actions">
-      <button class="env-open-btn" type="button" onclick="openEnvelopeOverlay()">Open Envelope</button>
+    <div class="le-btn-wrap">
+      <button class="le-open-btn" type="button" onclick="openLightEnvelope()">Open Envelope</button>
     </div>
   </div>
 
@@ -776,8 +780,8 @@
   </section>
 
   <script>
-    function openEnvelopeOverlay() {
-      const env = document.getElementById('envelope3d');
+    function openLightEnvelope() {
+      const env = document.getElementById('lightEnvelope');
       const overlay = document.getElementById('envelopeOverlay');
       if (env.classList.contains('open')) return;
       env.classList.add('open');
