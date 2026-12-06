@@ -23,4 +23,870 @@
     }
 
     * {
-      box-sizing: border
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--slate);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ENVELOPE INTRO OVERLAY */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(242, 217, 155, 0.16), transparent 58%),
+        linear-gradient(180deg, var(--em-rich) 0%, var(--em-deep) 90%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .envelope-overlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .env-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      direction: rtl;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .env-prompt {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 244, 0.82);
+      margin-bottom: 26px;
+      text-align: center;
+      animation: floatHint 2.3s infinite ease-in-out;
+    }
+
+    @keyframes floatHint {
+      0%, 100% { opacity: 0.72; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .envelope-3d {
+      position: relative;
+      width: 344px;
+      max-width: 92vw;
+      height: 224px;
+      cursor: pointer;
+      perspective: 1200px;
+      filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.65));
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-3d:hover {
+      transform: translateY(-4px);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #1b5243, #071914);
+      border: 1.5px solid rgba(242, 217, 155, 0.55);
+      border-radius: 14px;
+    }
+
+    .env-inner-card {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 16px;
+      bottom: 12px;
+      background: linear-gradient(180deg, #fffdf9, var(--ivory));
+      border-radius: 9px;
+      border: 1px solid rgba(200, 162, 82, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .env-inner-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.05rem;
+      color: var(--gold-dark);
+    }
+
+    .env-inner-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      color: var(--em-rich);
+      line-height: 1.15;
+    }
+
+    .env-inner-sub {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .env-pockets {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .env-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1e5b4b, #0c2c23);
+      clip-path: polygon(0 0, 52% 55%, 0 100%);
+    }
+
+    .env-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #194d3f, #09231c);
+      clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+    }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #061611, #143f34);
+      clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+      border-top: 1px solid rgba(242, 217, 155, 0.42);
+    }
+
+    .env-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 122px;
+      background: linear-gradient(180deg, #216351, #0d2f26);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+      z-index: 4;
+      border-bottom: 1px solid rgba(242, 217, 155, 0.5);
+    }
+
+    .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 96px;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #fff3d1, var(--gold-bright) 40%, var(--gold) 75%, #825f16);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 252, 240, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      color: #09221b;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-3d.open .env-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-3d.open .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.45);
+      pointer-events: none;
+    }
+
+    .envelope-3d.open .env-inner-card {
+      transform: translateY(-86px);
+      z-index: 3;
+    }
+
+    .env-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .env-open-btn {
+      background: rgba(242, 217, 155, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(242, 217, 155, 0.72);
+      padding: 10px 26px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .env-open-btn:hover {
+      background: rgba(242, 217, 155, 0.28);
+    }
+
+    /* MAIN PAGE */
+    .top-bismillah-bar {
+      background: var(--em-deep);
+      color: var(--gold-bright);
+      text-align: center;
+      padding: 12px 16px 6px;
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .hero-scratch-zone {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(242, 217, 155, 0.14), transparent 60%),
+        linear-gradient(180deg, var(--em-deep) 0%, var(--em-rich) 100%);
+      color: var(--ivory);
+      padding: 26px 18px 64px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .hero-couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 7vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 4vw, 2.05rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      color: rgba(253, 250, 244, 0.84);
+      margin-bottom: 22px;
+    }
+
+    /* DATE-ONLY SCRATCH BOX */
+    .date-scratch-box {
+      position: relative;
+      max-width: 460px;
+      height: 124px;
+      margin: 0 auto 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fffdf9, var(--ivory-soft));
+      color: var(--slate);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(242, 217, 155, 0.4);
+    }
+
+    .date-reveal-content {
+      position: absolute;
+      inset: 0;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+
+    .revealed-date-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.45rem, 4.2vw, 1.95rem);
+      font-weight: 700;
+      color: var(--em-rich);
+      line-height: 1.15;
+    }
+
+    .revealed-date-time {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    canvas#dateScratchCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.5s ease;
+    }
+
+    canvas#dateScratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-hint {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 244, 0.68);
+      margin-bottom: 10px;
+    }
+
+    .quick-reveal-btn {
+      background: transparent;
+      border: 1px solid rgba(242, 217, 155, 0.45);
+      color: var(--gold-bright);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-bottom: 32px;
+      transition: background 0.2s ease;
+    }
+
+    .quick-reveal-btn:hover {
+      background: rgba(242, 217, 155, 0.14);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      gap: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 500;
+      color: var(--gold-bright);
+      line-height: 1.05;
+    }
+
+    .cd-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 244, 0.65);
+      margin-top: 4px;
+    }
+
+    /* LIGHT PREMIUM BLESSING CARD */
+    .blessing-section {
+      background: var(--ivory);
+      padding: 64px 18px 44px;
+    }
+
+    .blessing-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #fffefb 0%, var(--ivory) 100%);
+      border: 1px solid var(--border-gold);
+      padding: 44px 28px 38px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 14px 36px rgba(7, 27, 22, 0.05);
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ivory);
+      padding: 0 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .blessing-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .blessing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3.4vw, 1.82rem);
+      color: var(--slate);
+      line-height: 1.52;
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+
+    .inshallah-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+      direction: rtl;
+    }
+
+    .love-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* LIGHT PREMIUM VENUE & JOIN SECTION */
+    .join-section {
+      background: #f3f7f5;
+      padding: 52px 18px 28px;
+      text-align: center;
+      border-top: 1px solid rgba(28, 46, 41, 0.08);
+    }
+
+    .join-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .join-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 28px;
+    }
+
+    .venue-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fffefb;
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 36px 24px 40px;
+      box-shadow: 0 12px 30px rgba(7, 27, 22, 0.04);
+    }
+
+    .celeb-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    .venue-loc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .venue-date {
+      font-size: 0.96rem;
+      color: var(--slate);
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .venue-time {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .open-loc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--em-deep);
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .open-loc-btn:hover {
+      background: var(--em-rich);
+      transform: translateY(-2px);
+    }
+
+    /* UNTIL WE CELEBRATE BANNER */
+    .celebrate-banner {
+      background: linear-gradient(180deg, var(--em-rich) 0%, var(--em-deep) 100%);
+      color: var(--ivory);
+      padding: 58px 20px 36px;
+      margin-top: 32px;
+    }
+
+    .banner-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .banner-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .banner-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(253, 250, 244, 0.85);
+      margin-bottom: 22px;
+    }
+
+    .banner-love {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--gold-bright);
+      margin-bottom: 34px;
+    }
+
+    .banner-footer {
+      border-top: 1px solid rgba(242, 217, 155, 0.18);
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 244, 0.6);
+    }
+
+    @media (max-width: 520px) {
+      .date-scratch-box {
+        height: 118px;
+      }
+      .blessing-card {
+        padding: 38px 18px 32px;
+      }
+      .banner-footer {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ENVELOPE OPEN ANIMATION -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="env-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="env-prompt">Tap the seal to open invitation</div>
+
+    <div class="envelope-3d" id="envelope3d" onclick="openEnvelopeOverlay()" role="button" tabindex="0" aria-label="Open wedding invitation envelope">
+      <div class="env-back"></div>
+      <div class="env-inner-card">
+        <div class="env-inner-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="env-inner-names">Shefin &amp; Sameera</div>
+        <div class="env-inner-sub">Wedding Reception • 26 Dec 2026</div>
+      </div>
+      <div class="env-pockets">
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-bottom"></div>
+      </div>
+      <div class="env-top-flap"></div>
+      <div class="env-seal">S &amp; S</div>
+    </div>
+
+    <div class="env-actions">
+      <button class="env-open-btn" type="button" onclick="openEnvelopeOverlay()">Open Envelope</button>
+    </div>
+  </div>
+
+  <!-- TOP ARABIC BISMILLAH -->
+  <div class="top-bismillah-bar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+  <!-- HERO WITH DATE-ONLY SCRATCH & COUNTDOWN -->
+  <section class="hero-scratch-zone">
+    <div class="container">
+      <div class="eyebrow">The Day We Say "I Do"</div>
+      <h1 class="hero-couple-names">Shefin &amp; Sameera</h1>
+      <div class="hero-title">Wedding Reception</div>
+      <p class="hero-sub">Scratch the gold foil to uncover the date</p>
+
+      <div class="date-scratch-box" id="dateScratchBox">
+        <div class="date-reveal-content">
+          <div class="revealed-date-main">Saturday, 26 December 2026</div>
+          <div class="revealed-date-time">12:00 PM – 3:00 PM</div>
+        </div>
+        <canvas id="dateScratchCanvas"></canvas>
+      </div>
+
+      <div class="scratch-hint" id="dateScratchHint">Scratch date with finger or cursor</div>
+      <button class="quick-reveal-btn" id="quickDateRevealBtn" type="button" onclick="revealDateScratch()">Tap to Reveal Date</button>
+
+      <div class="countdown-grid" aria-label="Countdown to wedding reception">
+        <div>
+          <div class="cd-num" id="cdDays">00</div>
+          <div class="cd-label">Days</div>
+        </div>
+        <div>
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div>
+          <div class="cd-num" id="cdMins">00</div>
+          <div class="cd-label">Minutes</div>
+        </div>
+        <div>
+          <div class="cd-num" id="cdSecs">00</div>
+          <div class="cd-label">Seconds</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHT PREMIUM BLESSING CARD -->
+  <section class="blessing-section">
+    <div class="blessing-card">
+      <div class="quote-mark">“</div>
+      <div class="blessing-eyebrow">A Heartfelt Invitation</div>
+      <p class="blessing-text">
+        With the blessings of our families and the grace of Allah, two hearts begin a beautiful new chapter. It would mean the world to share this cherished day with you. Please join us, and keep us in your prayers.
+      </p>
+      <div class="inshallah-text">إِنْ شَاءَ ٱللَّٰهُ</div>
+      <div class="love-tag">With Love, Shefin &amp; Sameera</div>
+    </div>
+  </section>
+
+  <!-- LIGHT PREMIUM JOIN US & CELEBRATION DETAILS -->
+  <section class="join-section">
+    <div class="join-eyebrow">We Saved You A Seat</div>
+    <h2 class="join-title">Join us here</h2>
+
+    <div class="venue-card">
+      <div class="celeb-label">The Celebration</div>
+      <h3 class="venue-name">Alankar Auditorium</h3>
+      <div class="venue-loc">Vattakkinar, Calicut</div>
+      <div class="venue-date">Saturday, 26 December 2026</div>
+      <div class="venue-time">12:00 in the afternoon (12:00 PM – 3:00 PM)</div>
+
+      <a class="open-loc-btn" href="https://share.google/T7dVaMQyJbkEUkiyF" target="_blank" rel="noopener noreferrer">
+        Open Location ↗
+      </a>
+    </div>
+
+    <div class="celebrate-banner">
+      <div class="banner-inner">
+        <div class="banner-eyebrow">Sharing Happiness: Friends and Relatives</div>
+        <h2 class="banner-title">Until we celebrate</h2>
+        <p class="banner-sub">Your presence and blessings will make our celebration even more special.</p>
+        <div class="banner-love">With love, Shefin &amp; Sameera</div>
+
+        <div class="banner-footer">
+          <span>Made with love</span>
+          <span>26 December 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function openEnvelopeOverlay() {
+      const env = document.getElementById('envelope3d');
+      const overlay = document.getElementById('envelopeOverlay');
+      if (env.classList.contains('open')) return;
+      env.classList.add('open');
+
+      setTimeout(() => {
+        overlay.classList.add('done');
+      }, 920);
+    }
+
+    // DATE-ONLY SCRATCH CARD
+    (function initDateScratch() {
+      const box = document.getElementById('dateScratchBox');
+      const canvas = document.getElementById('dateScratchCanvas');
+      const ctx = canvas.getContext('2d');
+      const hint = document.getElementById('dateScratchHint');
+      const btn = document.getElementById('quickDateRevealBtn');
+
+      let drawing = false;
+      let revealed = false;
+
+      function setup() {
+        const rect = box.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#e8cb84');
+        grad.addColorStop(0.5, '#cfa552');
+        grad.addColorStop(1, '#e2c276');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        ctx.fillStyle = '#0d2e25';
+        ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✦   SCRATCH TO REVEAL DATE   ✦', rect.width / 2, rect.height / 2);
+
+        ctx.globalCompositeOperation = 'destination-out';
+      }
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+
+      function doScratch(e) {
+        if (!drawing || revealed) return;
+        const pt = getCoords(e);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        checkCleared();
+      }
+
+      function checkCleared() {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        let total = 0;
+        for (let i = 3; i < data.length; i += 64) {
+          total++;
+          if (data[i] < 128) cleared++;
+        }
+        if (cleared / total > 0.4) {
+          window.revealDateScratch();
+        }
+      }
+
+      window.revealDateScratch = function () {
+        if (revealed) return;
+        revealed = true;
+        canvas.classList.add('cleared');
+        hint.textContent = 'Date revealed';
+        btn.style.display = 'none';
+      };
+
+      canvas.addEventListener('mousedown', (e) => { drawing = true; doScratch(e); });
+      window.addEventListener('mouseup', () => { drawing = false; });
+      canvas.addEventListener('mousemove', doScratch);
+
+      canvas.addEventListener('touchstart', (e) => { drawing = true; doScratch(e); }, { passive: true });
+      window.addEventListener('touchend', () => { drawing = false; });
+      canvas.addEventListener('touchmove', (e) => {
+        if (drawing) { e.preventDefault(); doScratch(e); }
+      }, { passive: false });
+
+      setup();
+      window.addEventListener('resize', () => { if (!revealed) setup(); });
+    })();
+
+    // COUNTDOWN
+    (function initCountdown() {
+      const target = new Date('2026-12-26T12:00:00+05:30').getTime();
+
+      function tick() {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
