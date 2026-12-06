@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --wine-deep: #1b060a;
-      --wine-rich: #3a0d16;
-      --ivory: #fdfaf5;
-      --ivory-warm: #f6efe2;
-      --ink: #240b10;
-      --muted: #6c5157;
-      --gold: #c99e48;
-      --gold-bright: #f5dd9f;
-      --gold-dark: #87631b;
-      --border-gold: rgba(201, 158, 72, 0.42);
+      --plum-deep: #18091f;
+      --plum-rich: #31133d;
+      --ivory: #fdfaf7;
+      --ivory-warm: #f7f0e6;
+      --ink: #220d2b;
+      --muted: #695473;
+      --gold: #c99e49;
+      --gold-bright: #f5de9f;
+      --gold-dark: #85621b;
+      --border-gold: rgba(201, 158, 73, 0.42);
     }
 
     * {
@@ -39,122 +39,124 @@
       overflow-x: hidden;
     }
 
-    /* DOUBLE-DOOR GRAND REVEAL (NO ENVELOPE) */
-    .gate-overlay {
+    /* TOP-BOTTOM CURTAIN SHUTTER REVEAL */
+    .shutter-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: auto;
-      transition: visibility 0.8s ease;
     }
 
-    .gate-overlay.opened {
+    .shutter-overlay.open {
       pointer-events: none;
     }
 
-    .gate-door {
+    .shutter-panel {
       position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 50vw;
+      left: 0;
+      right: 0;
+      height: 50vh;
       background:
-        radial-gradient(circle at 50% 22%, rgba(245, 221, 159, 0.14), transparent 62%),
-        linear-gradient(180deg, var(--wine-rich) 0%, var(--wine-deep) 100%);
-      transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
+        radial-gradient(circle at 50% 50%, rgba(245, 222, 159, 0.14), transparent 65%),
+        linear-gradient(180deg, var(--plum-rich) 0%, var(--plum-deep) 100%);
+      transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
       z-index: 2;
     }
 
-    .gate-door.left {
-      left: 0;
-      border-right: 1.5px solid rgba(245, 221, 159, 0.55);
-      box-shadow: inset -18px 0 36px rgba(0, 0, 0, 0.45);
+    .shutter-panel.top {
+      top: 0;
+      border-bottom: 1.5px solid rgba(245, 222, 159, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .gate-door.right {
-      right: 0;
-      border-left: 1.5px solid rgba(245, 221, 159, 0.55);
-      box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.45);
+    .shutter-panel.bottom {
+      bottom: 0;
+      border-top: 1.5px solid rgba(245, 222, 159, 0.55);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .gate-overlay.opened .gate-door.left {
-      transform: translateX(-102%);
+    .shutter-overlay.open .shutter-panel.top {
+      transform: translateY(-102%);
     }
 
-    .gate-overlay.opened .gate-door.right {
-      transform: translateX(102%);
+    .shutter-overlay.open .shutter-panel.bottom {
+      transform: translateY(102%);
     }
 
-    .gate-center-badge {
+    .shutter-card-box {
       position: relative;
       z-index: 5;
       text-align: center;
       padding: 28px 24px;
-      max-width: 380px;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      border: 1px solid rgba(245, 222, 159, 0.45);
+      border-radius: 14px;
+      background: rgba(24, 9, 31, 0.75);
+      backdrop-filter: blur(6px);
+      max-width: 360px;
+      width: 90%;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .gate-overlay.opened .gate-center-badge {
+    .shutter-overlay.open .shutter-card-box {
       opacity: 0;
       transform: scale(0.92);
       pointer-events: none;
     }
 
-    .gate-bismillah {
+    .shutter-bismillah {
       font-family: 'Aref Ruqaa', serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 700;
       color: var(--gold-bright);
       direction: rtl;
-      margin-bottom: 8px;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
-    }
-
-    .gate-names {
-      font-family: 'Alex Brush', cursive;
-      font-size: 3rem;
-      color: #ffffff;
-      line-height: 1.08;
       margin-bottom: 6px;
     }
 
-    .gate-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(253, 250, 245, 0.78);
-      margin-bottom: 24px;
+    .shutter-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.85rem;
+      color: #ffffff;
+      line-height: 1.08;
+      margin-bottom: 4px;
     }
 
-    .gate-enter-btn {
-      background: linear-gradient(135deg, rgba(245, 221, 159, 0.22), rgba(201, 158, 72, 0.1));
+    .shutter-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 247, 0.78);
+      margin-bottom: 20px;
+    }
+
+    .shutter-btn {
+      background: linear-gradient(135deg, rgba(245, 222, 159, 0.24), rgba(201, 158, 73, 0.12));
       color: var(--gold-bright);
-      border: 1px solid rgba(245, 221, 159, 0.78);
-      padding: 12px 32px;
+      border: 1px solid rgba(245, 222, 159, 0.8);
+      padding: 11px 30px;
       border-radius: 999px;
       font-family: 'Cinzel', serif;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
       transition: all 0.25s ease;
     }
 
-    .gate-enter-btn:hover {
-      background: rgba(245, 221, 159, 0.3);
+    .shutter-btn:hover {
+      background: rgba(245, 222, 159, 0.32);
       transform: translateY(-2px);
     }
 
-    /* SLIDE 1: NAMES, DATE-ONLY SCRATCH & COUNTDOWN */
-    .slide-1 {
+    /* SECTION 1: NAMES, DATE-ONLY SCRATCH & COUNTDOWN */
+    .sec-1 {
       background:
-        radial-gradient(circle at 50% 0%, rgba(245, 221, 159, 0.16), transparent 60%),
-        linear-gradient(180deg, var(--wine-deep) 0%, var(--wine-rich) 100%);
+        radial-gradient(circle at 50% 0%, rgba(245, 222, 159, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--plum-deep) 0%, var(--plum-rich) 100%);
       color: var(--ivory);
       padding: 50px 18px 66px;
       text-align: center;
@@ -198,7 +200,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.2rem;
-      color: rgba(253, 250, 245, 0.86);
+      color: rgba(253, 250, 247, 0.86);
       margin-bottom: 22px;
     }
 
@@ -211,7 +213,7 @@
       overflow: hidden;
       background: linear-gradient(180deg, #fffdf9, var(--ivory-warm));
       color: var(--ink);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(245, 221, 159, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(245, 222, 159, 0.45);
     }
 
     .date-reveal-content {
@@ -230,7 +232,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(1.48rem, 4.4vw, 1.98rem);
       font-weight: 700;
-      color: var(--wine-rich);
+      color: var(--plum-rich);
       line-height: 1.15;
     }
 
@@ -263,13 +265,13 @@
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(253, 250, 245, 0.7);
+      color: rgba(253, 250, 247, 0.7);
       margin-bottom: 10px;
     }
 
     .quick-reveal-btn {
       background: transparent;
-      border: 1px solid rgba(245, 221, 159, 0.48);
+      border: 1px solid rgba(245, 222, 159, 0.48);
       color: var(--gold-bright);
       font-family: 'Cinzel', serif;
       font-size: 0.65rem;
@@ -283,7 +285,7 @@
     }
 
     .quick-reveal-btn:hover {
-      background: rgba(245, 221, 159, 0.14);
+      background: rgba(245, 222, 159, 0.14);
     }
 
     .countdown-grid {
@@ -307,12 +309,12 @@
       font-size: 0.6rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(253, 250, 245, 0.68);
+      color: rgba(253, 250, 247, 0.68);
       margin-top: 4px;
     }
 
-    /* SLIDE 2: BISMILLAH & BLESSING CARD (LIGHT CHAMPAGNE IVORY) */
-    .slide-2 {
+    /* SECTION 2: BISMILLAH & BLESSING CARD */
+    .sec-2 {
       background: var(--ivory);
       padding: 66px 18px 62px;
     }
@@ -325,7 +327,7 @@
       padding: 46px 30px 40px;
       text-align: center;
       position: relative;
-      box-shadow: 0 14px 36px rgba(27, 6, 10, 0.05);
+      box-shadow: 0 14px 36px rgba(24, 9, 31, 0.05);
     }
 
     .quote-mark {
@@ -345,7 +347,7 @@
       font-family: 'Aref Ruqaa', serif;
       font-size: 2.05rem;
       font-weight: 700;
-      color: var(--wine-rich);
+      color: var(--plum-rich);
       direction: rtl;
       margin-bottom: 6px;
     }
@@ -388,12 +390,12 @@
       font-weight: 600;
     }
 
-    /* SLIDE 3: JOIN US, VENUE & CELEBRATE BANNER (LIGHT PREMIUM + WINE FOOTER) */
-    .slide-3 {
-      background: #f9f5ee;
+    /* SECTION 3: JOIN US, VENUE & CELEBRATE BANNER */
+    .sec-3 {
+      background: #f8f5fa;
       padding: 58px 18px 0;
       text-align: center;
-      border-top: 1px solid rgba(36, 11, 16, 0.08);
+      border-top: 1px solid rgba(34, 13, 43, 0.08);
     }
 
     .join-eyebrow {
@@ -421,7 +423,7 @@
       border: 1px solid var(--border-gold);
       border-radius: 6px;
       padding: 40px 24px 44px;
-      box-shadow: 0 12px 30px rgba(27, 6, 10, 0.04);
+      box-shadow: 0 12px 30px rgba(24, 9, 31, 0.04);
     }
 
     .celeb-label {
@@ -466,7 +468,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--wine-deep);
+      background: var(--plum-deep);
       color: var(--gold-bright);
       text-decoration: none;
       font-family: 'Cinzel', serif;
@@ -480,12 +482,12 @@
     }
 
     .open-loc-btn:hover {
-      background: var(--wine-rich);
+      background: var(--plum-rich);
       transform: translateY(-2px);
     }
 
     .celebrate-banner {
-      background: linear-gradient(180deg, var(--wine-rich) 0%, var(--wine-deep) 100%);
+      background: linear-gradient(180deg, var(--plum-rich) 0%, var(--plum-deep) 100%);
       color: var(--ivory);
       padding: 60px 20px 38px;
       margin-top: 52px;
@@ -519,7 +521,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 1.2rem;
-      color: rgba(253, 250, 245, 0.85);
+      color: rgba(253, 250, 247, 0.85);
       margin-bottom: 22px;
     }
 
@@ -531,7 +533,7 @@
     }
 
     .banner-footer {
-      border-top: 1px solid rgba(245, 221, 159, 0.18);
+      border-top: 1px solid rgba(245, 222, 159, 0.18);
       padding-top: 18px;
       display: flex;
       flex-wrap: wrap;
@@ -542,7 +544,7 @@
       font-size: 0.65rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(253, 250, 245, 0.62);
+      color: rgba(253, 250, 247, 0.62);
     }
 
     @media (max-width: 520px) {
@@ -560,21 +562,21 @@
   </style>
 </head>
 <body>
-  <!-- DOUBLE-DOOR GRAND REVEAL (NO ENVELOPE) -->
-  <div class="gate-overlay" id="gateOverlay">
-    <div class="gate-door left"></div>
-    <div class="gate-door right"></div>
+  <!-- TOP-BOTTOM CURTAIN SHUTTER REVEAL -->
+  <div class="shutter-overlay" id="shutterOverlay">
+    <div class="shutter-panel top"></div>
+    <div class="shutter-panel bottom"></div>
 
-    <div class="gate-center-badge" id="gateCenterBadge">
-      <div class="gate-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <div class="gate-names">Shefin &amp; Sameera</div>
-      <div class="gate-sub">Wedding Reception • 26 Dec 2026</div>
-      <button class="gate-enter-btn" type="button" onclick="openGrandGates()">Open Invitation</button>
+    <div class="shutter-card-box">
+      <div class="shutter-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="shutter-names">Shefin &amp; Sameera</div>
+      <div class="shutter-sub">Wedding Reception • 26 Dec 2026</div>
+      <button class="shutter-btn" type="button" onclick="openShutter()">Open Invitation</button>
     </div>
   </div>
 
-  <!-- SLIDE 1: NAMES, DATE-ONLY SCRATCH & COUNTDOWN -->
-  <section class="slide-1">
+  <!-- SECTION 1: NAMES, DATE-ONLY SCRATCH & COUNTDOWN -->
+  <section class="sec-1">
     <div class="container">
       <div class="eyebrow">The Day We Say "I Do"</div>
       <h1 class="couple-names">Shefin &amp; Sameera</h1>
@@ -613,8 +615,8 @@
     </div>
   </section>
 
-  <!-- SLIDE 2: BISMILLAH & BLESSING CARD -->
-  <section class="slide-2">
+  <!-- SECTION 2: BISMILLAH & BLESSING CARD -->
+  <section class="sec-2">
     <div class="blessing-card">
       <div class="quote-mark">“</div>
       <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -627,8 +629,8 @@
     </div>
   </section>
 
-  <!-- SLIDE 3: JOIN US, VENUE & CELEBRATE BANNER -->
-  <section class="slide-3">
+  <!-- SECTION 3: JOIN US, VENUE & CELEBRATE BANNER -->
+  <section class="sec-3">
     <div class="join-eyebrow">We Saved You A Seat</div>
     <h2 class="join-title">Join us here</h2>
 
@@ -660,14 +662,14 @@
   </section>
 
   <script>
-    function openGrandGates() {
-      const overlay = document.getElementById('gateOverlay');
-      if (overlay.classList.contains('opened')) return;
-      overlay.classList.add('opened');
+    function openShutter() {
+      const overlay = document.getElementById('shutterOverlay');
+      if (overlay.classList.contains('open')) return;
+      overlay.classList.add('open');
 
       setTimeout(() => {
         overlay.style.display = 'none';
-      }, 1150);
+      }, 1100);
     }
 
     // DATE-ONLY SCRATCH CARD
@@ -695,7 +697,7 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, rect.width, rect.height);
 
-        ctx.fillStyle = '#240b10';
+        ctx.fillStyle = '#220d2b';
         ctx.font = '600 12px "Cinzel", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -773,3 +775,4 @@
   </script>
 </body>
 </html>
+   
